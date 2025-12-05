@@ -1,0 +1,78 @@
+{
+  "training": 0,
+  "seed": 123,
+  "device": "cuda",
+  "save_model": "save_model_without_subcharacter_ctw/",
+  "save_vis": "./vis/vis_without_subcharacter_ctw/",
+  "save_result": "./result/result_without_subcharacter_ctw/",
+  "dataset":{
+    "name": "ctw",
+    "path": "/home/amax/data/datasets/CTW/",
+    "mode": "",
+    "batch_size": 128
+  },
+  "model":{
+    "name": "backbone_damagedOrNot_biTransfer_gnn_imputation",
+    "need_subchar": false,
+    "need_subcomp": true,
+    "backbone": {
+      "type": "resnet18",
+      "pretrained": "pre_trained/resnet18-5c106cde.pth"
+    },
+    "damagedOrNot": {
+      "in_channel": 512,
+      "out_channel": 2,
+      "dropout": 0.5,
+      "activation": "None"
+    },
+    "biTransfer": {
+      "in_channel": 512,
+      "out_channel": 405,
+      "dropout": 0.5,
+      "activation": "relu"
+    },
+    "gnn": {
+      "type": "EGSAGE_EGSAGE_EGSAGE",
+      "init_node": 405,
+      "init_edge": 1,
+      "hidden_node": 256,
+      "hidden_edge": 32,
+      "edge_mode": 1,
+      "norm_embs": "",
+      "concat_states": 0,
+      "node_post_mlp": "256",
+      "aggregation": "add",
+      "activation": "relu",
+      "dropout": 0.5,
+      "multi_channels": 0
+    },
+    "imputation": {
+      "hidden": "512_526",
+      "output": 1,
+      "activation": "relu",
+      "dropout": 0.5,
+      "output_activation": ""
+    }
+  },
+  "hyperparams": {
+    "epochs": 50,
+    "visualization": 1,
+    "resume": "DynamicGrape/ctw/save_model_without_subcharacter_ctw/loss_mae_44.pth"
+    },
+  "criterion": {
+    "damaged_loss": "ce",
+    "biTransfer_loss": "mse",
+    "recover_loss": "mse",
+    "impute_loss": "mse"
+  },
+  "optim": {
+    "learning_rate": 0.001,
+    "type": "adam",
+    "scheduler": "none",
+    "decay": 0.0,
+    "decay_step": 20,
+    "decay_rate": 0.9,
+    "momentum": 0.9,
+    "T_max": 5000
+  }
+}
