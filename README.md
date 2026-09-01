@@ -1,8 +1,9 @@
 # LGID: Damaged Chinese Character Zero-shot Recognition
 
-Official PyTorch implementation of the research paper: **"Damaged Chinese Character Zero-shot Recognition based on Lightweight Graph Information Distillation Framework"**.
+Official PyTorch implementation of the research paper: **"Damaged Chinese Character Zero-shot Recognition based on Lightweight Graph Information Distillation Framework"**, published in **Expert Systems with Applications (ESWA), 2026**.
 
-[![Paper](https://img.shields.io/badge/Paper-PDF-red)](您的论文链接) 
+[![Paper](https://img.shields.io/badge/Paper-ESWA-red)](https://doi.org/10.1016/j.eswa.2026.132610)
+[![DOI](https://img.shields.io/badge/DOI-10.1016%2Fj.eswa.2026.132610-blue)](https://doi.org/10.1016/j.eswa.2026.132610)
 [![License](https://img.shields.io/badge/License-MIT-blue)](LICENSE)
 
 ## 📖 Introduction
@@ -53,16 +54,22 @@ python train_student.py --training 1 --dataset component-code
 # Validation
 python train_student.py --training 0 --dataset component-code
 ```
+
 ## 📝 Citation
 If you find this work helpful for your research, please cite our paper:
-```
-@article{peng2024damaged,
+
+```bibtex
+@article{peng2026damaged,
   title={Damaged Chinese Character Zero-shot Recognition based on Lightweight Graph Information Distillation Framework},
   author={Peng, Zhan and Lin, Guangfeng and Wu, Na},
-  journal={Xi'an University of Technology},
-  year={2024}
+  journal={Expert Systems with Applications},
+  volume={325},
+  pages={132610},
+  year={2026},
+  doi={10.1016/j.eswa.2026.132610}
 }
 ```
+
 ## 📬 Contact
 Author: Zhan Peng (2240820005@stu.xaut.edu.cn)
 
