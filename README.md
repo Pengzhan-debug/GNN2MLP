@@ -20,34 +20,6 @@ We propose **LGID (Lightweight Graph Information Distillation)**, a zero-shot re
 - **Multi-level Distillation** — combines direct feature-level knowledge transfer with relational knowledge distillation so that the student learns both representations and structural relations.
 - **Zero-shot Generalization** — targets recognition of damaged characters whose categories are not observed during training.
 
-## 🧠 Framework Architecture
-
-```mermaid
-flowchart LR
-    A[Damaged / Complete Chinese Characters] --> B[Component Representation]
-    B --> C[Component Self-Information]
-
-    subgraph T[Teacher Branch - Structural Knowledge Learning]
-        C --> D[DynamicGrape / BGN Teacher]
-        D --> E[Graph Structural Representation]
-        E --> F[Hyperbolic Space Mapping]
-    end
-
-    subgraph KD[Graph Information Distillation]
-        E --> G[Direct Distillation]
-        F --> H[Relational Distillation]
-    end
-
-    B --> I[Lightweight MLP Student]
-    G --> I
-    H --> I
-
-    I --> J[Graph-free Inference]
-    J --> K[Damaged Chinese Character Zero-shot Recognition]
-```
-
-The main design principle is **"complex teacher during training, lightweight student during inference"**. The teacher captures character-component structural relationships with graph reasoning, while the student inherits this knowledge through distillation and performs prediction without graph construction or neighborhood aggregation at inference time.
-
 ## ✨ Method Highlights
 
 ### 1. Component Self-Information
